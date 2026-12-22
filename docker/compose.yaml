@@ -1,0 +1,63 @@
+services:
+
+  # SERVIDOR WEB PHP
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: cyberlab-php
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ../app:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cyberlab-network
+    restart: unless-stopped
+
+  # BASE DE DATOS MYSQL
+  db:
+    image: mysql:8.4
+    container_name: cyberlab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_DATABASE: cyberlab
+      MYSQL_USER: cyberlab_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Configura MYSQL_PASSWORD en .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - cyberlab-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ADMINISTRACIÓN VISUAL DE MYSQL
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cyberlab-phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cyberlab-network
+    restart: unless-stopped
+
+# RED INTERNA
+networks:
+  cyberlab-network:
+    driver: bridge
+
+# ALMACENAMIENTO PERSISTENTE
+volumes:
+  mysql_data:
