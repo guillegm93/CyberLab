@@ -1,0 +1,55 @@
+
+/* =========================================
+   CYBERLAB - SISTEMA DE TEMAS
+   ========================================= */
+
+/* TEMA OSCURO (predeterminado) */
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-primary: #42D9E8;
+    --color-primary-hover: #27B9C9;
+
+    --color-background: #101827;
+    --color-surface: #172338;
+    --color-card: #1C2B40;
+    --color-border: #26364D;
+
+    --color-text: #E7EDF5;
+    --color-text-muted: #9BAAC0;
+
+    --color-success: #36D399;
+    --color-danger: #F87171;
+    --color-warning: #FBBF24;
+
+    --color-sidebar: #172338;
+    --color-sidebar-hover: #26364D;
+
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* TEMA CLARO */
+[data-theme="light"] {
+    color-scheme: light;
+
+    --color-primary: #159EAD;
+    --color-primary-hover: #087F8D;
+
+    --color-background: #F4F7FB;
+    --color-surface: #FFFFFF;
+    --color-card: #FFFFFF;
+    --color-border: #E8EEF5;
+
+    --color-text: #26364D;
+    --color-text-muted: #718096;
+
+    --color-success: #159D70;
+    --color-danger: #DC5555;
+    --color-warning: #D99A16;
+
+    --color-sidebar: #FFFFFF;
+    --color-sidebar-hover: #EAF7F9;
+
+    --shadow-card: 0 4px 15px rgba(38, 54, 77, 0.06);
+}
